@@ -78,7 +78,9 @@ jobs:
           }
 
           dependencies {
-              minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+              implementation minecraft.dependency(
+                  "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+              )
           }
 
           tasks.named('jar', Jar).configure {
