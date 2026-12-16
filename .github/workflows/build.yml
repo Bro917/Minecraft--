@@ -57,7 +57,7 @@ jobs:
               runs {
                   client {
                       workingDir = project.file('run')
-                      property 'forge.logging.console.level', 'debug'
+                      systemProperty 'forge.logging.console.level', 'debug'
                       mods {
                           minecraftplus {
                               source sourceSets.main
@@ -67,7 +67,7 @@ jobs:
 
                   server {
                       workingDir = project.file('run')
-                      property 'forge.logging.console.level', 'debug'
+                      systemProperty 'forge.logging.console.level', 'debug'
                       mods {
                           minecraftplus {
                               source sourceSets.main
