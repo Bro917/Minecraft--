@@ -53,7 +53,6 @@ jobs:
 
           minecraft {
               mappings channel: mapping_channel, version: mapping_version
-              copyIdeResources = true
 
               runs {
                   client {
