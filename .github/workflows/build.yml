@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'minecraftplus.zip'
+      - 'minecraftplus_full.zip'
       - '.github/workflows/build.yml'
 
 jobs:
@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Install Java 21
@@ -29,7 +29,7 @@ jobs:
       - name: Extract MinecraftPlus
         run: |
           mkdir project
-          unzip -o minecraftplus.zip -d project
+          unzip -o minecraftplus_full.zip -d project
 
       - name: Build MinecraftPlus
         run: |
