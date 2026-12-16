@@ -51,6 +51,13 @@ jobs:
 
           java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+          repositories {
+              maven {
+                  url = 'https://maven.minecraftforge.net'
+              }
+              mavenCentral()
+          }
+
           minecraft {
               mappings channel: mapping_channel, version: mapping_version
 
