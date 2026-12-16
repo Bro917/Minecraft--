@@ -24,7 +24,7 @@ jobs:
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.3.0'
+          gradle-version: '8.8'
 
       - name: Extract MinecraftPlus
         run: |
@@ -35,11 +35,10 @@ jobs:
         run: |
           cat > project/build.gradle <<'EOF'
           plugins {
-              id 'java'
               id 'eclipse'
               id 'idea'
               id 'maven-publish'
-              id 'net.minecraftforge.gradle' version '[7.0.29,8.0)'
+              id 'net.minecraftforge.gradle' version '[6.0,6.2)'
           }
 
           version = mod_version
@@ -53,18 +52,19 @@ jobs:
 
           repositories {
               maven {
-                  url = 'https://maven.minecraftforge.net'
+                  url = 'https://maven.minecraftforge.net/'
               }
               mavenCentral()
           }
 
           minecraft {
               mappings channel: mapping_channel, version: mapping_version
+              copyIdeResources = true
 
               runs {
                   client {
-                      workingDir = project.file('run')
-                      systemProperty 'forge.logging.console.level', 'debug'
+                      workingDirectory project.file('run')
+                      property 'forge.logging.console.level', 'debug'
                       mods {
                           minecraftplus {
                               source sourceSets.main
@@ -73,8 +73,7 @@ jobs:
                   }
 
                   server {
-                      workingDir = project.file('run')
-                      systemProperty 'forge.logging.console.level', 'debug'
+                      property 'forge.logging.console.level', 'debug'
                       mods {
                           minecraftplus {
                               source sourceSets.main
@@ -85,9 +84,7 @@ jobs:
           }
 
           dependencies {
-              implementation minecraft.dependency(
-                  "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-              )
+              minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
           }
 
           tasks.named('jar', Jar).configure {
@@ -100,6 +97,7 @@ jobs:
                       'Implementation-Version': project.jar.archiveFileName
                   ])
               }
+              finalizedBy 'reobfJar'
           }
           EOF
 
