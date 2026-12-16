@@ -1,0 +1,81 @@
+name: Build MinecraftPlus
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'MinecraftPlus.zip'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Extract ZIP
+        run: |
+          unzip -o 
+name: Build MinecraftPlus
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'MinecraftPlus.zip'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Extract ZIP
+        run: |
+          unzip -o MinecraftPlus.zip -d project
+          echo "PROJECT CONTENTS:"
+          find project -maxdepth 3 -type f | head -100
+
+      - name: Build mod
+        working-directory: project
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinecraftPlus-JAR
+          path: project/build/libs/*.jar
+MinecraftPlus.zip -d project
+          echo "PROJECT CONTENTS:"
+          find project -maxdepth 3 -type f | head -100
+
+      - name: Build mod
+        working-directory: project
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinecraftPlus-JAR
+          path: pro
